@@ -1,0 +1,116 @@
+/*!
+ * design-tokens.css — 维信联合科技官网 · 统一设计令牌
+ * ------------------------------------------------------------------
+ * 风格：企业级克制（信息优先） + 移动端年轻化（卡片 / 轻动效 / 大热区）
+ * 品牌色：保留原站青绿 #00dfb9 基因，拆成可访问性达标的色阶。
+ *
+ * 用法：所有样式只引用变量，禁止在组件里写死颜色 / 间距 / 字号。
+ */
+
+:root {
+	/* ===== 1. 品牌色阶（青绿）=====
+	 * brand-500 为品牌主色；因 #00dfb9 在白底上对比度仅约 1.8:1，
+	 * 故：按钮用 brand-500 底 + brand-ink 深字；文字/链接用 brand-700。 */
+	--brand-50: #e8faf5;
+	--brand-100: #c7f3e8;
+	--brand-200: #8be7d3;
+	--brand-300: #47d8bd;
+	--brand-400: #14c6a8;
+	--brand-500: #00b89c; /* 主色：按钮底 / 状态条 / 焦点环 */
+	--brand-600: #00967f;
+	--brand-700: #007a67; /* 文字链接：白底对比度 ≈ 4.7:1 */
+	--brand-800: #00594c;
+	--brand-ink: #042b25; /* 主色按钮上的深色文字，对比度 ≈ 8:1 */
+
+	/* ===== 2. 中性灰阶（承载 90% 界面）===== */
+	--text-1: rgba(0, 0, 0, 0.88); /* 标题 / 正文 */
+	--text-2: rgba(0, 0, 0, 0.62); /* 次要说明 */
+	--text-3: rgba(0, 0, 0, 0.42); /* 辅助 / 占位 */
+	--text-invert: #ffffff;
+
+	--border-base: #d9e2df;
+	--border-split: #edf2f0;
+	--bg-page: #ffffff;
+	--bg-alt: #f6f9f8; /* 交替区块底，带极淡青绿倾向 */
+	--bg-soft: #fbfdfc;
+	--bg-mask: rgba(4, 20, 17, 0.48);
+
+	/* ===== 3. 语义状态色（仅表达语义，不做装饰）===== */
+	--color-success: #2f9e44;
+	--color-warning: #e67700;
+	--color-error: #e03131;
+	--color-info: #1971c2;
+
+	/* ===== 4. 间距栅格（8px 基准，4px 为最小微调）===== */
+	--sp-1: 4px;
+	--sp-2: 8px;
+	--sp-3: 12px;
+	--sp-4: 16px;
+	--sp-5: 20px;
+	--sp-6: 24px;
+	--sp-8: 32px;
+	--sp-10: 40px;
+	--sp-12: 48px;
+	--sp-16: 64px;
+
+	/* 页面左右安全边距（移动端更紧凑） */
+	--gutter: 20px;
+	--container: 1200px;
+	--section-gap: 64px;
+
+	/* ===== 5. 字号与行高 ===== */
+	--fs-caption: 12px;
+	--fs-body: 14px;
+	--fs-body-lg: 16px;
+	--fs-subtitle: 18px;
+	--fs-h3: 20px;
+	--fs-h2: 28px;
+	--fs-h1: 40px;
+	--fs-display: 56px;
+
+	--lh-tight: 1.25;
+	--lh-base: 1.6;
+	--lh-loose: 1.85;
+
+	/* ===== 6. 圆角（移动端略大以显亲和，上限 12px）===== */
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-control: 8px;
+	--radius-card: 10px;
+	--radius-pill: 999px;
+
+	/* ===== 7. 阴影（轻量，用于抬起与浮层）===== */
+	--shadow-1: 0 1px 2px rgba(4, 43, 37, 0.04), 0 2px 8px rgba(4, 43, 37, 0.04);
+	--shadow-2: 0 4px 12px rgba(4, 43, 37, 0.08), 0 12px 28px rgba(4, 43, 37, 0.06);
+	--shadow-popup: 0 8px 24px rgba(4, 43, 37, 0.14), 0 2px 8px rgba(4, 43, 37, 0.08);
+
+	/* ===== 8. 动效 ===== */
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--dur-fast: 160ms;
+	--dur-base: 260ms;
+	--dur-slow: 420ms;
+
+	/* ===== 9. 层级 ===== */
+	--z-header: 900;
+	--z-drawer: 950;
+	--z-mask: 940;
+	--z-chat: 920;
+	--z-backtop: 880;
+}
+
+/* 大屏Token覆盖 */
+@media (min-width: 900px) {
+	:root {
+		--gutter: 40px;
+		--section-gap: 88px;
+	}
+}
+
+/* 尊重系统「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur-fast: 0ms;
+		--dur-base: 0ms;
+		--dur-slow: 0ms;
+	}
+}

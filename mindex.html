@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#00b89c">
+	<title>维信联合科技 — 企业级软件定制开发与安全解决方案</title>
+	<meta name="description" content="深圳维信联合科技，国家级高新技术企业，15年专注 APP、小程序、企业网站、桌面应用与 AI 应用定制开发，提供网络安全与私有化部署一站式解决方案。">
+	<meta name="keywords" content="android/ios移动应用、多平台小程序、企业官网、个性化桌面应用、多系统应用软件、人工智能应用定制开发、网络安全">
+	<link rel="stylesheet" href="./static/font-awesome-embed.css">
+	<link rel="stylesheet" href="./static/design-tokens.css">
+	<link rel="stylesheet" href="./static/optimized.css">
+</head>
+<body>
+	<a class="skip-link" href="#main">跳转到主要内容</a>
+
+	<!-- ============ 顶部导航 ============ -->
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="#home" aria-label="维信联合科技 首页">
+				<i class="fa fa-maxcdn" style="color: var(--brand-500);font-size: 50px;transform: rotateX(180deg) rotateY(180deg);"></i>
+				<span class="brand-text">
+					<span class="brand-name">维信联合科技</span>
+					<span class="brand-sub">WEIXIN UNITED</span>
+				</span>
+			</a>
+
+			<nav class="nav-list" aria-label="主导航">
+				<a href="#home">首页</a>
+				<a href="#business">业务能力</a>
+				<a href="#solutions">解决方案</a>
+				<a href="#news">新闻资讯</a>
+				<a href="#partners">合作伙伴</a>
+				<a href="#about">关于我们</a>
+			</nav>
+
+			<div class="header-actions">
+				<a class="header-tel" href="tel:19306300231" aria-label="拨打 19306300231">
+					<i class="fa fa-phone" aria-hidden="true"></i><span>19306300231</span>
+				</a>
+				<a class="btn btn--primary btn--sm header-cta" href="#contact">获取方案</a>
+				<button class="nav-toggle" id="navToggle" type="button"
+					aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">
+					<i class="fa fa-bars icon-open" aria-hidden="true"></i>
+					<i class="fa fa-times icon-close" aria-hidden="true"></i>
+				</button>
+			</div>
+
+			<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+		</div>
+	</header>
+
+	<!-- 移动端导航抽屉 -->
+	<nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+		<a href="#home">首页</a>
+		<a href="#business">业务能力</a>
+		<a href="#solutions">解决方案</a>
+		<a href="#news">新闻资讯</a>
+		<a href="#partners">合作伙伴</a>
+		<a href="#about">关于我们</a>
+		<a href="#contact">联系我们</a>
+	</nav>
+	<div class="nav-mask" id="navMask" aria-hidden="true"></div>
+
+	<main id="main">
+		<!-- ============ 首屏 ============ -->
+		<section class="hero" id="home" aria-labelledby="heroTitle">
+			<div class="container hero-inner">
+				<div class="hero-copy">
+					<span class="hero-eyebrow"><i class="fa fa-diamond" aria-hidden="true"></i>国家级高新技术企业 · 15 年行业深耕</span>
+					<h1 class="hero-title" id="heroTitle">
+						<span class="line">专业软件<span class="accent">定制开发</span></span>
+						<span class="sub">全面赋能企业智能数字化管理</span>
+					</h1>
+					<ul class="hero-points">
+						<li><i class="fa fa-check" aria-hidden="true"></i><span>系统 / 网络 / 安全架构设计与咨询</span></li>
+						<li><i class="fa fa-check" aria-hidden="true"></i><span>数据备份与存储架构设计</span></li>
+						<li><i class="fa fa-check" aria-hidden="true"></i><span>企业应用一站式解决方案</span></li>
+					</ul>
+					<div class="hero-stats">
+						<div><strong>15<sup>年</sup></strong><span>行业经验</span></div>
+						<div><strong>6000<sup>+</sup></strong><span>定制项目</span></div>
+						<div><strong>7×24</strong><span>服务响应</span></div>
+					</div>
+					<div class="hero-actions">
+						<a class="btn btn--primary" href="#business">查看业务能力 <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+						<a class="btn btn--outline" href="#contact">免费咨询方案</a>
+					</div>
+				</div>
+
+				<div class="hero-visual" aria-label="服务交付流程示意">
+					<div class="visual-card">
+						<div class="visual-row"><span class="badge"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span><span class="meta"><b>需求分析与规划</b><span>PRD 输出 · 技术选型建议</span></span><span class="dot" aria-hidden="true"></span></div>
+						<div class="visual-row"><span class="badge"><i class="fa fa-cogs" aria-hidden="true"></i></span><span class="meta"><b>定制开发与集成</b><span>多端交付 · 微服务架构</span></span><span class="dot" aria-hidden="true"></span></div>
+						<div class="visual-row"><span class="badge"><i class="fa fa-shield" aria-hidden="true"></i></span><span class="meta"><b>安全加固与合规</b><span>等保 2.0 · 数据脱敏</span></span><span class="dot" aria-hidden="true"></span></div>
+						<div class="visual-row"><span class="badge"><i class="fa fa-life-ring" aria-hidden="true"></i></span><span class="meta"><b>运维与持续迭代</b><span>7×24 技术支持</span></span><span class="dot" aria-hidden="true"></span></div>
+					</div>
+					<span class="float-tag">全流程一站式交付</span>
+				</div>
+			</div>
+
+			<div class="ticker" aria-label="最新资讯">
+				<span class="ticker-label"><i class="fa fa-bullhorn" aria-hidden="true"></i>NEWS</span>
+				<div class="ticker-viewport">
+					<div class="ticker-track" id="tickerTrack">
+						<a href="#news">文件安全管理系统，细粒度角色权限管理，全生命周期溯源</a>
+						<a href="#news">企业邮件服务，守护信息安全，提升品牌形象</a>
+						<a href="#news">一站式企业应用解决方案，满足企业垂直领域的个性化需求</a>
+						<a href="#news">智能客服系统，24 小时响应与多任务并发处理能力</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ 业务能力 ============ -->
+		<section class="section" id="business" aria-labelledby="businessTitle">
+			<div class="container">
+				<header class="section-head section-head--center reveal">
+					<span class="section-kicker">WHAT CAN WE DO</span>
+					<h2 class="section-title" id="businessTitle">我们能做什么</h2>
+					<p class="section-desc">覆盖移动端、Web 端、桌面端与人工智能应用，为企业提供全栈定制开发服务。</p>
+				</header>
+
+				<div class="grid grid--services">
+					<a class="card service-card reveal" href="#contact">
+						<span class="svc-icon"><i class="fa fa-mobile" aria-hidden="true"></i></span>
+						<h3>APP 定制开发</h3>
+						<p>Android / iOS 原生与跨平台移动应用定制，覆盖电商、办公、社交等场景。</p>
+						<span class="svc-more">了解详情 <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+					</a>
+					<a class="card service-card reveal" href="#contact">
+						<span class="svc-icon"><i class="fa fa-weixin" aria-hidden="true"></i></span>
+						<h3>小程序定制开发</h3>
+						<p>微信、支付宝等多平台小程序开发，轻量化触达用户，快速上线迭代。</p>
+						<span class="svc-more">了解详情 <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+					</a>
+					<a class="card service-card reveal" href="#contact">
+						<span class="svc-icon"><i class="fa fa-globe" aria-hidden="true"></i></span>
+						<h3>企业网站定制开发</h3>
+						<p>品牌官网、营销站点与门户平台建设，兼顾视觉表现与搜索引擎友好。</p>
+						<span class="svc-more">了解详情 <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+					</a>
+					<a class="card service-card reveal" href="#contact">
+						<span class="svc-icon"><i class="fa fa-desktop" aria-hidden="true"></i></span>
+						<h3>桌面应用定制开发</h3>
+						<p>Windows / macOS / Linux 客户端开发，支持复杂数据处理与硬件设备调用。</p>
+						<span class="svc-more">了解详情 <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+					</a>
+					<a class="card service-card reveal" href="#contact">
+						<span class="svc-icon"><i class="fa fa-server" aria-hidden="true"></i></span>
+						<h3>应用系统定制开发</h3>
+						<p>ERP、CRM、OA、CMS 等业务系统定制，微服务架构支持高并发与弹性扩展。</p>
+						<span class="svc-more">了解详情 <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+					</a>
+					<a class="card service-card reveal" href="#contact">
+						<span class="svc-icon"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span>
+						<h3>AI 应用定制开发</h3>
+						<p>智能客服、知识库与私有化大模型应用，让 AI 真正融入企业业务流程。</p>
+						<span class="svc-more">了解详情 <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ 解决方案 ============ -->
+		<section class="section section--alt" id="solutions" aria-labelledby="solutionsTitle">
+			<div class="container">
+				<header class="section-head reveal">
+					<span class="section-kicker">SOLUTIONS</span>
+					<h2 class="section-title" id="solutionsTitle">行业解决方案</h2>
+					<p class="section-desc">面向数据安全、企业通信与数字化转型的成熟方案体系。</p>
+				</header>
+
+				<div class="tabs" role="tablist" aria-label="解决方案分类">
+					<button class="tab" id="tab-file" role="tab" type="button" aria-selected="true" aria-controls="panel-file">文件安全管理</button>
+					<button class="tab" id="tab-mail" role="tab" type="button" aria-selected="false" aria-controls="panel-mail">企业邮件服务</button>
+					<button class="tab" id="tab-app" role="tab" type="button" aria-selected="false" aria-controls="panel-app">一站式应用方案</button>
+				</div>
+
+				<div class="panel is-active" id="panel-file" role="tabpanel" aria-labelledby="tab-file" tabindex="0">
+					<div class="card panel-card">
+						<h3>文件安全管理解决方案</h3>
+						<p class="panel-lead">通过模块化设计实现数据安全闭环管理，满足合规要求的同时提升协作效率，特别适用于金融、医疗等数据敏感型企业。</p>
+						<div class="feature-list">
+							<div class="feature-item"><b>权限管理引擎</b><p>基于 RBAC 模型，实现部门-岗位-人员三级权限映射，支持字段级细粒度控制。</p></div>
+							<div class="feature-item"><b>智能脱敏中心</b><p>敏感信息智能脱敏，高强度加密与不可逆向还原处理。</p></div>
+							<div class="feature-item"><b>安全审计体系</b><p>全生命周期操作日志，数据调取、修改、导出行为全链路追溯。</p></div>
+							<div class="feature-item"><b>共享协作平台</b><p>可视化数据资产目录，支持跨部门数据权限管理，安全管控与业务需求无缝衔接。</p></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" tabindex="0">
+					<div class="card panel-card">
+						<h3>企业邮件服务，守护信息安全</h3>
+						<p class="panel-lead">本地化部署避免第三方数据泄露风险，兼顾信息安全、隐私合规与企业形象塑造。</p>
+						<div class="feature-list">
+							<div class="feature-item"><b>信息安全加固</b><p>端到端加密传输，集成防病毒引擎实时扫描附件，拦截勒索软件与恶意代码。</p></div>
+							<div class="feature-item"><b>数据隐私合规</b><p>邮件数据存储于境内服务器，支持 DMARC / SPF / DKIM 认证体系，防止域名伪造。</p></div>
+							<div class="feature-item"><b>企业形象塑造</b><p>统一企业域名提升品牌专业度，可定制 LOGO 与签名模板。</p></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app" tabindex="0">
+					<div class="card panel-card">
+						<h3>一站式企业应用解决方案</h3>
+						<p class="panel-lead">从需求分析到运维管理，提供覆盖全生命周期的定制服务，支持原生、跨平台及混合架构技术选型。</p>
+						<div class="feature-list">
+							<div class="feature-item"><b>需求分析与规划</b><p>行业调研与竞品分析明确业务场景，输出产品需求文档与技术选型建议。</p></div>
+							<div class="feature-item"><b>定制开发服务</b><p>移动端 APP、桌面应用与后台系统开发，满足多业务场景。</p></div>
+							<div class="feature-item"><b>测试与交付</b><p>功能 / 性能 / 兼容性全链路测试，提供完整源码与知识产权。</p></div>
+							<div class="feature-item"><b>运维与迭代</b><p>Bug 修复、版本更新与功能扩展，配套 7×24 小时技术支持。</p></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ 新闻资讯 ============ -->
+		<section class="section" id="news" aria-labelledby="newsTitle">
+			<div class="container">
+				<header class="section-head reveal">
+					<span class="section-kicker">NEWS</span>
+					<h2 class="section-title" id="newsTitle">新闻资讯</h2>
+				</header>
+
+				<div class="news-grid">
+					<article class="card news-card reveal">
+						<div class="news-thumb"><img src="./static/n1.jpg" alt="文件安全管理系统" loading="lazy"></div>
+						<div class="news-body">
+							<h3>文件安全管理系统，细粒度角色权限管理，全生命周期溯源</h3>
+							<p>针对政企机构数据流通场景研发的数据管理平台，通过动态脱敏、访问控制、日志追踪三重技术架构实现数据安全共享。</p>
+							<div class="news-foot"><span>产品动态</span><a class="more" href="#contact">查看详情 <i class="fa fa-angle-right" aria-hidden="true"></i></a></div>
+						</div>
+					</article>
+					<article class="card news-card reveal">
+						<div class="news-thumb"><img src="./static/n2.jpg" alt="企业邮件服务" loading="lazy"></div>
+						<div class="news-body">
+							<h3>企业邮件服务，守护信息安全</h3>
+							<p>本地化部署避免第三方数据泄露风险，敏感邮件端到端加密，集成防病毒引擎实时扫描附件。</p>
+							<div class="news-foot"><span>产品动态</span><a class="more" href="#contact">查看详情 <i class="fa fa-angle-right" aria-hidden="true"></i></a></div>
+						</div>
+					</article>
+					<article class="card news-card reveal">
+						<div class="news-thumb"><img src="./static/n3.jpg" alt="网络安全管理系统" loading="lazy"></div>
+						<div class="news-body">
+							<h3>网络安全管理系统，入侵检测与恶意代码分析</h3>
+							<p>保护内部网络免受外部威胁，在企业网络与互联网之间建立一道可靠的安全屏障。</p>
+							<div class="news-foot"><span>技术实践</span><a class="more" href="#contact">查看详情 <i class="fa fa-angle-right" aria-hidden="true"></i></a></div>
+						</div>
+					</article>
+					<article class="card news-card reveal">
+						<div class="news-thumb"><img src="./static/n4.jpg" alt="智能客服系统" loading="lazy"></div>
+						<div class="news-body">
+							<h3>智能客服系统，24 小时响应与多任务并发处理</h3>
+							<p>基于人工智能技术，通过学习企业私有知识库内容，提供个性化的解决方案与服务。</p>
+							<div class="news-foot"><span>技术实践</span><a class="more" href="#contact">查看详情 <i class="fa fa-angle-right" aria-hidden="true"></i></a></div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ 合作伙伴 ============ -->
+		<section class="section section--alt" id="partners" aria-labelledby="partnersTitle">
+			<div class="container">
+				<header class="section-head section-head--center reveal">
+					<span class="section-kicker">COOPERATION</span>
+					<h2 class="section-title" id="partnersTitle">合作伙伴</h2>
+					<p class="section-desc">与各领域伙伴携手，共同为客户交付可靠的产品与服务。</p>
+				</header>
+				<div class="partner-grid" id="partnerGrid"></div>
+			</div>
+		</section>
+
+		<!-- ============ 品质 ============ -->
+		<section class="section" id="quality" aria-labelledby="qualityTitle">
+			<div class="container">
+				<header class="section-head section-head--center reveal">
+					<span class="section-kicker">EXCELLENCE IN QUALITY</span>
+					<h2 class="section-title" id="qualityTitle">卓越品质，精益求精</h2>
+				</header>
+				<div class="quality-grid">
+					<div class="card quality-card reveal">
+						<span class="q-icon"><i class="fa fa-paint-brush" aria-hidden="true"></i></span>
+						<h3>触及灵魂的视觉设计</h3>
+						<p>精心布局的用户体验，任何终端无差别呈现。</p>
+					</div>
+					<div class="card quality-card reveal">
+						<span class="q-icon"><i class="fa fa-rocket" aria-hidden="true"></i></span>
+						<h3>快人一步的黑科技</h3>
+						<p>专业工程师精心打造，极致的体验，品质更出众。</p>
+					</div>
+					<div class="card quality-card reveal">
+						<span class="q-icon"><i class="fa fa-th-large" aria-hidden="true"></i></span>
+						<h3>跨平台多系统支持</h3>
+						<p>跨设备多终端同步，个性需求无限扩展。</p>
+					</div>
+					<div class="card quality-card reveal">
+						<span class="q-icon"><i class="fa fa-star" aria-hidden="true"></i></span>
+						<h3>服务至上，赢得人心</h3>
+						<p>质量为基铸辉煌，卓越品质赢未来。</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ 关于我们 ============ -->
+		<section class="section section--alt" id="about" aria-labelledby="aboutTitle">
+			<div class="container">
+				<header class="section-head section-head--center reveal">
+					<span class="section-kicker">ABOUT US</span>
+					<h2 class="section-title" id="aboutTitle">关于维信联合</h2>
+				</header>
+				<p class="about-intro reveal">维信联合扎根中国电子产业核心区深圳，是一家集网络安全产品研发、生产、销售于一体的国家级高新技术企业。公司以创新为核心理念，依托完善的电子信息产业链，持续为全球客户提供可信赖的网络安全解决方案。</p>
+
+				<div class="about-advantages">
+					<div class="card advantage-card reveal">
+						<span class="a-icon"><i class="fa fa-shield" aria-hidden="true"></i></span>
+						<div><h3>技术优势</h3>
+							<ul>
+								<li>30+ 项发明专利，研发团队占比 65%</li>
+								<li>通过 ISO27001 国际认证，产品符合等保 2.0 标准</li>
+								<li>与公安部门共建网络安全联合实验室</li>
+							</ul>
+						</div>
+					</div>
+					<div class="card advantage-card reveal">
+						<span class="a-icon"><i class="fa fa-users" aria-hidden="true"></i></span>
+						<div><h3>客户价值</h3>
+							<ul>
+								<li>为 3000+ 企业提供安全服务</li>
+								<li>公安部门防护系统，实现零数据泄露记录</li>
+								<li>省级政务平台，年拦截攻击 1.2 亿次</li>
+							</ul>
+						</div>
+					</div>
+					<div class="card advantage-card reveal">
+						<span class="a-icon"><i class="fa fa-cubes" aria-hidden="true"></i></span>
+						<div><h3>产品矩阵</h3>
+							<ul>
+								<li>自主研发防火墙、网关等硬件设备</li>
+								<li>入侵检测、单向传输系统等硬件设备</li>
+								<li>终端安全软件及云安全防护平台</li>
+							</ul>
+						</div>
+					</div>
+					<div class="card advantage-card reveal">
+						<span class="a-icon"><i class="fa fa-cogs" aria-hidden="true"></i></span>
+						<div><h3>定制化服务</h3>
+							<ul>
+								<li>企业级 APP 开发</li>
+								<li>跨平台桌面应用定制</li>
+								<li>嵌入式系统安全加固</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="stats-bar reveal" id="contact">
+					<div class="stat"><strong>3356</strong><span>企业客户信赖之选</span></div>
+					<div class="stat"><strong>9568</strong><span>企业交付项目</span></div>
+					<div class="stat"><strong>36</strong><span>项国家软件著作权</span></div>
+					<div class="stat"><strong>98%</strong><span>客户续费率</span></div>
+					<div class="stat"><strong>15</strong><span>年行业深耕</span></div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ============ 页脚 ============ -->
+	<footer class="site-footer">
+		<div class="container">
+			<div class="footer-top">
+				<div class="footer-brand">
+					<a class="brand" href="#home" aria-label="返回首页">
+						<i class="fa fa-maxcdn" style="color: var(--brand-500);font-size: 50px;transform: rotateX(180deg) rotateY(180deg);"></i>
+						<span class="brand-text"><span class="brand-name">维信联合科技</span><span class="brand-sub">WEIXIN UNITED</span></span>
+					</a>
+					<div class="footer-brand-row">
+						<p>专注企业级软件定制开发与网络安全解决方案，为客户的数字化转型提供可靠支撑。</p>
+						<figure class="footer-qr-wrap">
+							<img class="footer-qr" src="./static/wx.jpg" alt="微信二维码，扫码联系维信联合科技" width="120" height="120" loading="lazy">
+							<figcaption>联系微信</figcaption>
+						</figure>
+					</div>
+				</div>
+				<div class="footer-col">
+					<h4>快速导航</h4>
+					<ul>
+						<li><a href="#business">业务能力</a></li>
+						<li><a href="#solutions">解决方案</a></li>
+						<li><a href="#news">新闻资讯</a></li>
+						<li><a href="#partners">合作伙伴</a></li>
+						<li><a href="#about">关于我们</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>联系我们</h4>
+					<ul class="footer-contact">
+						<li><i class="fa fa-map-marker" aria-hidden="true"></i><span>深圳市华强北路 4002 号</span></li>
+						<li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:19306300231">19306300231</a></li>
+						<li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:server@mails.gmaj.com.cn">server@mails.gmaj.com.cn</a></li>
+						<li><i class="fa fa-qq" aria-hidden="true"></i><span>QQ 707340991</span></li>
+					</ul>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<span>Copyright © 2025 维信联合科技 版权所有</span>
+				<a href="http://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2022071929号</a>
+			</div>
+		</div>
+	</footer>
+
+	<!-- ============ 移动端快捷联系栏 ============ -->
+	<nav class="quickbar" aria-label="快捷联系">
+		<a class="tel" href="tel:19306300231"><i class="fa fa-phone" aria-hidden="true"></i>电话咨询</a>
+		<a href="mailto:server@mails.gmaj.com.cn"><i class="fa fa-envelope" aria-hidden="true"></i>邮件联系</a>
+	</nav>
+
+	<!-- ============ 悬浮操作 ============ -->
+	<button class="backtop" id="backtop" type="button" aria-label="返回顶部"><i class="fa fa-arrow-up" aria-hidden="true"></i></button>
+	<button class="chat-icon" id="chatIcon" type="button" aria-label="打开智能助手" aria-expanded="false" aria-controls="chatWindow"><i class="fa fa-comments" aria-hidden="true"></i></button>
+
+	<div class="chat-window" id="chatWindow" role="dialog" aria-label="智能助手" aria-modal="false">
+		<div class="chat-header">
+			<h3>智能助手</h3>
+			<button id="closeChat" type="button" aria-label="关闭智能助手"><i class="fa fa-times" aria-hidden="true"></i></button>
+		</div>
+		<div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+			<div class="message bot"><div class="message-bubble">您好！我是智能助手，想了解业务能力、解决方案还是报价？也可以直接<a href="tel:19306300231" style="color:var(--brand-700);text-decoration:underline;">电话咨询</a>。</div></div>
+		</div>
+		<div class="typing" id="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+		<form class="chat-input" id="chatForm">
+			<input type="text" id="chatInput" placeholder="输入您的问题…" aria-label="输入消息" autocomplete="off">
+			<button type="submit" aria-label="发送消息"><i class="fa fa-paper-plane" aria-hidden="true"></i></button>
+		</form>
+	</div>
+
+	<script src="./static/optimized.js"></script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+/*!
+ * 移动端适配层
+ * ------------------------------------------------------------------
+ * 生效条件：仅当 <html> 上存在 .is-mobile 类时才生效（由 mobile.js /
+ * head 内联脚本按「触摸设备 或 视口宽度 <= 991px」判定后添加）。
+ * PC 端不会添加该类，因此本文件对桌面表现零影响。
+ *
+ * 设计原则：
+ *   1. 不改动任何 HTML 内容文案，只调整布局与尺寸；
+ *   2. 不修改模板自带的 aitecms.css / aitecms.js（便于模板升级）；
+ *   3. 本文件在 aitecms.css、ai-chat.css 之后引入，依靠加载顺序 +
+ *      选择器权重覆盖，尽量不使用 !important，仅在需要压过内联
+ *      style 时才使用。
+ */
+
+/* ==================================================================
+ * 1. 解除「整屏翻页」的高度锁定，恢复原生纵向滚动
+ *    原模板：html,body{height:100%} + .main-box{overflow:hidden}
+ *            + .window-box/.window-cut/.window-bin{height:100%}
+ *    导致每屏被压成一屏高，长文（方案 / 关于）被裁切且无法滚动。
+ * ================================================================== */
+html.is-mobile,
+html.is-mobile body {
+	height: auto;
+	min-height: 0;
+}
+
+html.is-mobile {
+	-webkit-text-size-adjust: 100%;
+}
+
+html.is-mobile section[role=main],
+html.is-mobile .main-box,
+html.is-mobile .window-box,
+html.is-mobile .window-cut,
+html.is-mobile .window-bin,
+html.is-mobile .window-back {
+	height: auto;
+	min-height: 0;
+}
+
+/* .window-box 保留 overflow:hidden 用于裁掉轮播横向溢出；
+   高度已改为 auto，因此不会裁切纵向内容。 */
+html.is-mobile .window-box {
+	overflow: hidden;
+}
+
+/* 每屏内边距：顶部让开 52px 的固定导航条 */
+html.is-mobile .window-back {
+	padding: 62px 0 34px;
+	box-sizing: border-box;
+}
+
+/* table/table-cell 垂直居中容器在自动高度下会塌陷，改回块级 */
+html.is-mobile .table-box {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+html.is-mobile .table-cell {
+	display: block;
+	width: auto;
+	height: auto;
+	vertical-align: baseline;
+	text-align: center;
+}
+
+/* ==================================================================
+ * 2. 顶部导航：改为固定吸顶 + 横向滑动菜单条
+ *    原模板：.window-head 绝对定位高 90px，ul 绝对居中，
+ *            li padding:20px font-size:20px —— 7 个栏目窄屏挤爆。
+ * ================================================================== */
+html.is-mobile .window-head,
+html.is-mobile .window-head.active {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	display: flex;
+	align-items: center;
+	height: 52px;
+	padding: 0 6px;
+	box-sizing: border-box;
+	background: #fff;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, .14);
+	z-index: 9999;
+	transition: none;
+}
+
+/* 桌面版用于跟随菜单的下划线，移动端无意义 */
+html.is-mobile .window-head hr {
+	display: none;
+}
+
+/* logo：压过内联 style="width:240px;height:80px" */
+html.is-mobile .window-head .head-left {
+	position: static;
+	transform: none;
+	flex: 0 0 auto;
+	width: auto !important;
+	height: auto !important;
+	margin-right: 4px;
+}
+
+html.is-mobile .window-head .head-left i {
+	font-size: 28px !important;
+}
+
+/* 菜单滚动容器 */
+html.is-mobile .window-head .visible-lg-block {
+	display: block !important;
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+html.is-mobile .window-head .visible-lg-block::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+html.is-mobile .window-head ul {
+	position: static;
+	transform: none;
+	display: flex;
+	flex-wrap: nowrap;
+	width: max-content;
+	margin: 0;
+	padding: 0;
+	font-size: 0;
+}
+
+html.is-mobile .window-head ul li {
+	flex: 0 0 auto;
+	padding: 0 11px;
+	font-size: 15px;
+	line-height: 52px;
+	color: #333;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color .2s;
+}
+
+html.is-mobile .window-head ul li.active {
+	color: var(--primary-color);
+	font-weight: 700;
+}
+
+/* 右上角九宫格（联系方式抽屉开关） */
+html.is-mobile .window-head .head-rights,
+html.is-mobile .window-head.active .head-rights {
+	position: static;
+	transform: none;
+	flex: 0 0 auto;
+	height: auto;
+	margin-left: 4px;
+}
+
+html.is-mobile .window-head .head-rights ol,
+html.is-mobile .window-head.active .head-rights ol {
+	width: 26px;
+	height: 26px;
+	margin: 0;
+}
+
+html.is-mobile .window-head .head-rights ol li,
+html.is-mobile .window-head.active .head-rights ol li {
+	width: 11px;
+	height: 11px;
+}
+
+/* ==================================================================
+ * 3. 首屏 banner：固定一个视口相关高度，让内部百分比定位可用
+ * ================================================================== */
+html.is-mobile .window-bin[data-hash=banner] {
+	height: 78vh;
+	height: max(400px, min(78vh, 620px));
+}
+
+html.is-mobile .window-bin[data-hash=banner] .window-back.banner {
+	height: 100%;
+	padding: 0;
+}
+
+html.is-mobile .banner-box,
+html.is-mobile .banner-cut,
+html.is-mobile .banner-bin {
+	height: 100%;
+}
+
+html.is-mobile .banner-bin .table-box {
+	padding-bottom: 0;
+	height: 100%;
+}
+
+/* 纵向堆叠：banner 的 .table-cell 同时包含标题组与两行标语，
+   必须用 column，否则窄屏下会挤成一行 */
+html.is-mobile .banner-bin .table-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 46px 0 78px;
+}
+
+/* 纯装饰层（.banner-full 大色块 + .banner-border 边框动画），无文字内容 */
+html.is-mobile .banner-absolute {
+	display: none;
+}
+
+/* 主标题组：改为纵向堆叠，并强制可见（不依赖 swiper-slide-active） */
+html.is-mobile .banner-write {
+	flex-direction: column;
+	top: 0;
+	padding: 0 14px;
+	box-sizing: border-box;
+}
+
+html.is-mobile .banner-write .w1 {
+	font-size: 62px;
+	line-height: 1;
+	opacity: 1 !important;
+	transform: none !important;
+}
+
+html.is-mobile .banner-write .w2,
+html.is-mobile .banner-write .w2.cc {
+	padding-left: 0;
+	text-align: center;
+	opacity: 1 !important;
+	transform: none !important;
+}
+
+/* 压过内联 style="margin-left:20px;width:400px;background-color:#fff" */
+html.is-mobile .banner-write .w2.cc {
+	width: auto !important;
+	margin-left: 0 !important;
+	background: transparent !important;
+}
+
+html.is-mobile .banner-write .w2 .w21,
+html.is-mobile .banner-write .w2.cc .w21 {
+	font-size: 19px;
+	transform: none !important;
+}
+
+html.is-mobile .banner-write .w2 .w22,
+html.is-mobile .banner-write .w2.cc .w22 {
+	font-size: 15px;
+	letter-spacing: 0;
+	line-height: 1.5 !important;
+	margin: 5px 0 6px;
+	transform: none !important;
+}
+
+html.is-mobile .banner-write .w2 .w23,
+html.is-mobile .banner-write .w2.cc .w23 {
+	font-size: 12px;
+	line-height: 1.85 !important;
+	transform: none !important;
+}
+
+/* 压过内联 style="width:450px" 的配图 */
+html.is-mobile .banner-write img {
+	width: auto !important;
+	max-width: 60%;
+	max-height: 26vh;
+	height: auto;
+	margin: 0 auto 8px;
+}
+
+/* 压过内联 font-size:18px / margin-top:100px 的两行标语 */
+html.is-mobile .banner-bin .table-cell > p {
+	font-size: 12px !important;
+	line-height: 1.75;
+	margin-top: 10px !important;
+	padding: 0 16px;
+}
+
+/* 底部新闻滚动条 / 进度条 / 下箭头：改为按底部定位，避免百分比错位 */
+html.is-mobile .banner-news {
+	top: auto;
+	bottom: 62px;
+	left: 0;
+	right: 0;
+	width: auto;
+	margin: 0;
+	padding: 0 12px;
+	box-sizing: border-box;
+}
+
+html.is-mobile .banner-news span ol li {
+	width: auto;
+	max-width: 54vw;
+}
+
+html.is-mobile .banner-pager {
+	top: auto;
+	bottom: 44px;
+}
+
+html.is-mobile .banner-pager .swiper-pagination-bullet,
+html.is-mobile .banner-pager .swiper-pagination-bullet:before {
+	width: 26px;
+}
+
+html.is-mobile .banner-down {
+	top: auto;
+	bottom: 4px;
+	width: 34px;
+	height: 34px;
+	line-height: 34px;
+	margin-left: -17px;
+}
+
+html.is-mobile .banner-down:before {
+	width: 34px;
+	height: 34px;
+}
+
+/* 触屏靠滑动切换，左右箭头无意义 */
+html.is-mobile .banner-ctrl,
+html.is-mobile .case-ctrl,
+html.is-mobile .joint-ctrl,
+html.is-mobile .worth-ctrl {
+	display: none;
+}
+
+/* ==================================================================
+ * 4. 通用标题
+ * ================================================================== */
+html.is-mobile .title-box {
+	padding: 0 16px;
+	box-sizing: border-box;
+}
+
+html.is-mobile .title-box h1 {
+	display: block;
+	font-size: 24px;
+	line-height: 1.35;
+	margin: 0 0 6px;
+}
+
+html.is-mobile .title-box h2 {
+	font-size: 14px;
+	letter-spacing: 1px;
+}
+
+/* ==================================================================
+ * 5. 「我们能做什么」图标区
+ * ================================================================== */
+html.is-mobile .icon-box {
+	padding: 18px 6px 20px;
+}
+
+html.is-mobile .icon-box ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+html.is-mobile .icon-box ul li {
+	width: 33.3333%;
+	margin: 12px 0;
+}
+
+/* 桌面版靠 :before 色块做悬停填充，触屏无悬停 */
+html.is-mobile .icon-box ul li:before {
+	display: none;
+}
+
+html.is-mobile .icon-box ul li i {
+	font-size: 32px;
+	width: 60px;
+	height: 60px;
+	line-height: 54px;
+	margin: 0 auto;
+	border-width: 3px;
+}
+
+html.is-mobile .icon-box ul li h3 {
+	font-size: 13px;
+	line-height: 1.45;
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	padding: 7px 3px 0;
+}
+
+/* 桌面版这段说明只在悬停时浮现，移动端直接常驻显示，避免内容丢失 */
+html.is-mobile .icon-box ul li p {
+	display: block;
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	opacity: 1;
+	top: auto;
+	left: auto;
+	color: #999;
+	font-size: 11px;
+	line-height: 1.5;
+	padding: 2px 5px 0;
+}
+
+html.is-mobile .icon-text {
+	display: block;
+	font-size: 14px;
+	margin-top: 10px;
+	padding: 0 14px;
+	line-height: 1.6;
+}
+
+/* ==================================================================
+ * 6. 「解决方案」区
+ *    原为 flex 横向三栏 + .about-bin 内联 height:700px，窄屏必炸。
+ * ================================================================== */
+html.is-mobile [data-hash=plan] .table-cell {
+	display: block !important;
+}
+
+/* 末尾那个 50x50 占位 div */
+html.is-mobile [data-hash=plan] .table-cell > div:last-child {
+	display: none;
+}
+
+html.is-mobile .about-nav {
+	position: static !important;
+	top: auto;
+	left: auto;
+	margin: 0 auto 12px;
+	padding: 0 8px;
+	text-align: center;
+	overflow: visible;
+}
+
+html.is-mobile .about-nav ul {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+html.is-mobile .about-nav ul li {
+	width: auto !important;
+	height: 36px;
+	line-height: 36px;
+	padding: 0 13px;
+	font-size: 14px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* 压过 .about-box 的 820px 固定宽与 ≤767 断点的 left:80px 偏移 */
+html.is-mobile .about-box {
+	width: auto !important;
+	left: 0 !important;
+	margin: 0 auto !important;
+	padding: 0 16px;
+	box-sizing: border-box;
+}
+
+/* 压过内联 height:700px;display:flex;align-items:center
+   以及 about_height() 写入的内联 max-height */
+html.is-mobile .about-bin {
+	width: auto !important;
+	height: auto !important;
+	max-height: none !important;
+	display: block !important;
+	align-items: stretch !important;
+}
+
+html.is-mobile .about-bin > div {
+	line-height: 1.9 !important;
+}
+
+html.is-mobile .about-bin h2 {
+	font-size: 18px;
+	line-height: 1.5;
+	margin: 0 0 10px;
+	text-align: center;
+}
+
+html.is-mobile .about-bin p {
+	font-size: 14px;
+	line-height: 1.95 !important;
+	text-align: justify;
+	margin: 0 0 8px;
+}
+
+html.is-mobile .about-bin ul {
+	margin: 0 0 10px !important;
+	padding-left: 20px;
+}
+
+html.is-mobile .about-bin li {
+	font-size: 14px;
+	line-height: 1.9;
+	text-align: justify;
+	margin-bottom: 4px;
+}
+
+/* ==================================================================
+ * 7. 「新闻资讯」区
+ * ================================================================== */
+html.is-mobile .case-box {
+	margin: 16px auto 0;
+}
+
+html.is-mobile .case-bin {
+	background: #fff;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, .08);
+}
+
+html.is-mobile .case-bin font img {
+	width: 100%;
+	height: auto;
+}
+
+html.is-mobile .case-bin span {
+	padding: 10px 12px;
+}
+
+html.is-mobile .case-bin span h3 {
+	font-size: 14px;
+	line-height: 1.5;
+	white-space: normal;
+	overflow: visible;
+}
+
+/* ≤767 断点把摘要隐藏了，移动端恢复显示以免内容丢失 */
+html.is-mobile .case-bin span p {
+	display: block !important;
+	font-size: 12px;
+	line-height: 1.7;
+	color: #888;
+	margin: 5px 0 0;
+}
+
+html.is-mobile .case-more {
+	margin: 18px 0 2px;
+}
+
+html.is-mobile .case-more a {
+	font-size: 15px;
+	padding: 5px 18px;
+	line-height: 1.6;
+}
+
+/* ==================================================================
+ * 8. 「合作伙伴」区
+ * ================================================================== */
+html.is-mobile .joint-box {
+	margin: 18px auto 12px;
+}
+
+html.is-mobile .joint-bin a img {
+	max-width: 86%;
+	max-height: 44px;
+	width: auto;
+	height: auto;
+}
+
+/* ==================================================================
+ * 9. 「卓越品质」区
+ * ================================================================== */
+html.is-mobile .worth-box {
+	margin: 18px auto 0;
+}
+
+html.is-mobile .worth-bin {
+	margin: 0;
+	padding: 14px 12px;
+	box-sizing: border-box;
+	line-height: 1.9;
+}
+
+html.is-mobile .worth-bin p {
+	font-size: 13px;
+	line-height: 1.9;
+}
+
+html.is-mobile .em-fa {
+	height: 32px;
+	line-height: 32px;
+	margin-bottom: 4px !important;
+}
+
+html.is-mobile .em-fa em {
+	font-size: 19px;
+	margin: 0 4px;
+}
+
+html.is-mobile .worth-text {
+	margin: 18px 0 0;
+}
+
+html.is-mobile .worth-text a {
+	display: inline-block;
+	font-size: 13px;
+	padding: 7px 14px;
+	line-height: 1.6;
+	letter-spacing: 0;
+}
+
+/* ==================================================================
+ * 10. 「关于我们」区
+ * ================================================================== */
+/* 压过内联 style="width:1120px" 的公司介绍段 */
+html.is-mobile [data-hash=about] .title-box p {
+	width: auto !important;
+	padding: 0 2px;
+	font-size: 14px !important;
+	line-height: 2 !important;
+	text-align: justify;
+}
+
+/* 压过内联 style="margin:50px" 的两行优势块，改为纵向堆叠 */
+html.is-mobile [data-hash=about] .l-to-r,
+html.is-mobile [data-hash=about] .r-to-l {
+	display: block !important;
+	margin: 14px 0 !important;
+	padding: 0 18px;
+	animation: none;
+}
+
+html.is-mobile [data-hash=about] .l-to-r > .dis-f,
+html.is-mobile [data-hash=about] .r-to-l > .dis-f {
+	display: block !important;
+	margin-bottom: 18px;
+	text-align: center;
+}
+
+html.is-mobile .hover {
+	width: 54px;
+	height: 54px;
+	border-width: 3px;
+	margin: 0 auto 8px;
+}
+
+html.is-mobile .hover i {
+	font-size: 22px !important;
+}
+
+html.is-mobile .mar-10-20 {
+	margin: 0 !important;
+}
+
+/* 内联 text-align:start，移动端居中更协调 */
+html.is-mobile [data-hash=about] .font-12 span {
+	display: block;
+	text-align: center !important;
+	font-size: 12px;
+	line-height: 1.9;
+}
+
+/* 底部数据条：原为绝对定位在屏底，改为常规流 */
+html.is-mobile .about-bottom {
+	position: static;
+	height: auto;
+	line-height: 1.8;
+	margin-top: 6px;
+	padding: 10px 0 12px;
+}
+
+html.is-mobile .about-li {
+	font-size: 13px;
+	padding: 0 10px;
+	box-sizing: border-box;
+}
+
+html.is-mobile .about-li b {
+	font-size: 19px;
+	padding-right: 4px;
+}
+
+/* ==================================================================
+ * 11. 页脚
+ * ================================================================== */
+html.is-mobile .window-bin.foot {
+	padding: 14px 12px;
+	line-height: 1.9;
+	font-size: 12px;
+	box-shadow: none;
+}
+
+html.is-mobile .window-bin.foot p a {
+	display: inline-block;
+	margin-left: 8px;
+}
+
+/* ==================================================================
+ * 12. 左侧联系方式抽屉
+ * ================================================================== */
+html.is-mobile header[role=heading] {
+	width: 82vw;
+	max-width: 300px;
+	left: -100vw;
+	box-shadow: 2px 0 18px rgba(0, 0, 0, .2);
+}
+
+html.is-mobile header[role=heading].active {
+	left: 0;
+}
+
+html.is-mobile .head-box {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+html.is-mobile .jodo-box {
+	margin: 20px 0 12px;
+}
+
+html.is-mobile .jodo-box p {
+	width: 118px;
+	font-size: 13px;
+}
+
+html.is-mobile .server > p {
+	width: 118px;
+	font-size: 12px;
+	padding: 6px 8px;
+}
+
+/* 联系方式块：压过内联 margin-top:120px（矮屏会与底部信息重叠） */
+html.is-mobile .head-box > div:not(.head-top):not(.head-bottom) {
+	padding: 0 16px;
+}
+
+html.is-mobile .head-box > div:not(.head-top):not(.head-bottom) p {
+	margin: 6px 0 !important;
+	font-size: 13px;
+	word-break: break-all;
+}
+
+html.is-mobile .head-box > div:not(.head-top):not(.head-bottom) p:first-child {
+	font-size: 15px !important;
+	margin-top: 14px !important;
+}
+
+/* 压过内联 position:absolute;bottom:50px，改为贴在抽屉底部 */
+html.is-mobile .head-bottom {
+	position: static !important;
+	bottom: auto !important;
+	width: 100% !important;
+	margin-top: auto;
+	padding: 14px 0 20px;
+}
+
+html.is-mobile .foto-box {
+	margin: 0;
+}
+
+html.is-mobile .foto-cut,
+html.is-mobile .powered_by_metinfo {
+	font-size: 12px;
+	line-height: 1.8;
+}
+
+html.is-mobile .social-box {
+	margin-bottom: 6px;
+}
+
+/* 点击遮罩关闭抽屉 */
+html.is-mobile .drawer-scrim {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: rgba(0, 0, 0, .42);
+	z-index: 999999;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .3s, visibility .3s;
+}
+
+html.is-mobile body.drawer-open .drawer-scrim {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* ==================================================================
+ * 13. 智能助手聊天窗
+ * ================================================================== */
+html.is-mobile .chat-icon {
+	width: 46px;
+	height: 46px;
+	bottom: 16px;
+	right: 14px;
+}
+
+html.is-mobile .chat-icon::before {
+	width: 23px;
+	height: 23px;
+}
+
+/* 移动端禁用拖拽位移，改为固定贴底铺开 */
+html.is-mobile .chat-window {
+	left: 12px !important;
+	right: 12px !important;
+	top: auto !important;
+	bottom: 74px !important;
+	width: auto !important;
+	max-width: none;
+	height: 440px;
+	height: min(62vh, 440px);
+	transform: none !important;
+}
+
+html.is-mobile .chat-header {
+	padding: 12px 14px;
+	cursor: default;
+}
+
+html.is-mobile .chat-header h3 {
+	font-size: 15px;
+	margin: 0;
+}
+
+/* ==================================================================
+ * 14. 其它
+ * ================================================================== */
+html.is-mobile .met-scroll-top {
+	bottom: 74px;
+	right: 14px;
+	z-index: 9998;
+}
+
+/* 图片统一不超出容器，避免任何残留的固定宽度撑破布局 */
+html.is-mobile img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* 480px 以下的窄屏再收一档 */
+@media (max-width: 480px) {
+	html.is-mobile .window-head ul li {
+		padding: 0 9px;
+		font-size: 14px;
+	}
+
+	html.is-mobile .title-box h1 {
+		font-size: 21px;
+	}
+
+	html.is-mobile .icon-box ul li h3 {
+		font-size: 12px;
+	}
+
+	html.is-mobile .icon-box ul li p {
+		font-size: 10px;
+	}
+
+	html.is-mobile .banner-write .w1 {
+		font-size: 52px;
+	}
+
+	html.is-mobile .about-bin h2 {
+		font-size: 17px;
+	}
+}
+
+/* 横屏矮屏：banner 高度收窄，避免内容被挤出 */
+@media (max-height: 480px) {
+	html.is-mobile .window-bin[data-hash=banner] {
+		height: 100vh;
+	}
+
+	html.is-mobile .banner-write .w1 {
+		font-size: 44px;
+	}
+
+	html.is-mobile .banner-news {
+		bottom: 46px;
+	}
+
+	html.is-mobile .banner-pager {
+		bottom: 32px;
+	}
+
+	html.is-mobile .banner-down {
+		display: none;
+	}
+}
