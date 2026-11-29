@@ -208,68 +208,6 @@
 		reveals.forEach(function (el) { io.observe(el); });
 	}
 
-	/* ================================================================
-	 * 6. 智能助手（本地规则应答，无后端）
-	 * ================================================================ */
-	function initChat() {
-		var icon = $('#chatIcon');
-		var win = $('#chatWindow');
-		if (!icon || !win) return;
-		var closeBtn = $('#closeChat');
-		var form = $('#chatForm');
-		var input = $('#chatInput');
-		var messages = $('#chatMessages');
-		var typing = $('#typing');
-
-		function setOpen(open) {
-			win.classList.toggle('is-open', open);
-			icon.setAttribute('aria-expanded', open ? 'true' : 'false');
-			if (open && input) input.focus();
-		}
-		icon.addEventListener('click', function () { setOpen(!win.classList.contains('is-open')); });
-		if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
-		document.addEventListener('keydown', function (e) {
-			if (e.key === 'Escape') setOpen(false);
-		});
-
-		function reply(text) {
-			var t = text.toLowerCase();
-			if (/价格|报价|多少钱|费用/.test(t)) return '定制开发价格取决于功能范围与交付周期，留下联系方式后我们会在 1 个工作日内为您提供详细报价。';
-			if (/电话|联系|微信|qq/.test(t)) return '您可以拨打 19306300231，或发送邮件至 server@mails.gmaj.com.cn，我们 7×24 小时响应。';
-			if (/app|小程序|安卓|ios/.test(t)) return '我们提供 Android / iOS 原生及跨平台 APP、多平台小程序定制开发，覆盖电商、办公、社交等场景。';
-			if (/ai|人工智能|智能客服|大模型/.test(t)) return '我们提供智能客服、私有知识库与本地化大模型应用，让 AI 融入企业实际业务流程。';
-			if (/安全|等保|脱敏|合规/.test(t)) return '我们的文件安全管理系统支持 RBAC 细粒度权限、智能脱敏与全链路审计，符合等保 2.0 要求。';
-			if (/公司|关于|地址/.test(t)) return '维信联合科技位于深圳华强北路 4002 号，是国家级高新技术企业，15 年专注企业级软件定制开发。';
-			return '感谢咨询！我可以介绍业务能力、解决方案、开发报价与安全合规，也可以帮您转接人工电话咨询。';
-		}
-
-		function append(text, who) {
-			var wrap = document.createElement('div');
-			wrap.className = 'message ' + who;
-			var bubble = document.createElement('div');
-			bubble.className = 'message-bubble';
-			bubble.textContent = text;
-			wrap.appendChild(bubble);
-			messages.appendChild(wrap);
-			messages.scrollTop = messages.scrollHeight;
-		}
-
-		if (form) {
-			form.addEventListener('submit', function (e) {
-				e.preventDefault();
-				var text = (input.value || '').trim();
-				if (!text) return;
-				append(text, 'user');
-				input.value = '';
-				if (typing) typing.classList.add('is-on');
-				window.setTimeout(function () {
-					if (typing) typing.classList.remove('is-on');
-					append(reply(text), 'bot');
-				}, 650);
-			});
-		}
-	}
-
 	/* ================================================================ */
 	function init() {
 		initNav();
@@ -277,7 +215,6 @@
 		initTabs();
 		initTicker();
 		initScrollEffects();
-		initChat();
 	}
 
 	if (document.readyState === 'loading') {
