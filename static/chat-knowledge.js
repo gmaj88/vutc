@@ -1,5 +1,6 @@
+// 接口地址
 window.VUTC_AI_CONFIG = {
-	endpoint: '/api/agnes/v1/chat/completions',
+	endpoint: 'https://ai.aiui.de5.net/api/agnes/v1/chat/completions',
 	model: 'agnes-3.0-flash'
 };
 
