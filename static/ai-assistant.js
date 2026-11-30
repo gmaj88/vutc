@@ -2,7 +2,7 @@
 	'use strict';
 
 	var ENDPOINT_FALLBACK = '/api/agnes/v1/chat/completions';
-	var MODEL_FALLBACK = 'agnes-3.0-flash';
+	var MODEL_FALLBACK = 'sensenova-6.8-flash-lite';
 	var TIMEOUT_MS = 30000;
 	var MAX_HISTORY = 6;
 	var MAX_KNOWLEDGE_CHARS = 2800;
@@ -14,6 +14,17 @@
 
 	function normalize(value) {
 		return String(value || '').toLowerCase();
+	}
+
+	function parseRetryAfter(value) {
+		if (!value) return 0;
+		var seconds = parseInt(value, 10);
+		if (!isNaN(seconds) && seconds > 0) return seconds;
+		var timestamp = Date.parse(value);
+		if (!isNaN(timestamp)) {
+			return Math.max(1, Math.ceil((timestamp - Date.now()) / 1000));
+		}
+		return 0;
 	}
 
 	function getConfig() {
@@ -125,7 +136,7 @@
 
 	function buildSystemPrompt(question) {
 		return '你是维信联合科技官网智能客服。只能依据以下网站知识回答，用中文、2到4句话，先给结论再简要说明。' +
-			'不要编造知识中未提供的价格、交付周期或客户案例。资料不足时明确说明无法确认，并建议拨打 19306300231 咨询。' +
+			'如果用户提到价格、交付周期、客户案例和资料不足无法确认时，建议拨打 19306300231 咨询。' +
 			'\n【网站知识】\n' + buildKnowledgeText(question);
 	}
 
@@ -185,7 +196,10 @@
 		return fetch(endpoint, options).then(function (response) {
 			clearTimer();
 			if (!response.ok) {
-				throw new Error('HTTP_' + response.status);
+				var error = new Error('HTTP_' + response.status);
+				error.status = response.status;
+				error.retryAfter = response.headers.get('Retry-After');
+				throw error;
 			}
 			return response.json();
 		}).then(function (data) {
@@ -216,6 +230,12 @@
 		if (message === 'HTTP_401') {
 			return '智能助手服务尚未完成认证，请联系网站管理员。';
 		}
+		if (message === 'HTTP_429') {
+			var wait = parseRetryAfter(error && error.retryAfter);
+			return wait > 0
+				? 'AI 服务繁忙，请 ' + wait + ' 秒后再试。'
+				: 'AI 服务繁忙，请稍后重试。';
+		}
 		if (message === 'HTTP_502') {
 			return '智能助手上游服务暂时不可用，请稍后重试或拨打 19306300231 咨询。';
 		}
@@ -228,6 +248,7 @@
 	function init() {
 		var cfg = getConfig();
 		var busy = false;
+		var cooldownUntil = 0;
 
 		if (!cfg.icon || !cfg.window || !cfg.messages) return;
 
@@ -264,6 +285,11 @@
 			var question = String(rawText || '').trim();
 			if (!question || busy) return;
 
+			if (Date.now() < cooldownUntil) {
+				append('AI 服务繁忙，请 ' + Math.ceil((cooldownUntil - Date.now()) / 1000) + ' 秒后再试。', 'bot');
+				return;
+			}
+
 			append(question, 'user');
 			pushHistory('user', question);
 			if (cfg.input) cfg.input.value = '';
@@ -275,6 +301,10 @@
 				pushHistory('assistant', reply);
 			}, function (error) {
 				setBusy(false);
+				if (error && error.status === 429) {
+					var wait = parseRetryAfter(error.retryAfter) || 60;
+					cooldownUntil = Date.now() + wait * 1000;
+				}
 				append(friendlyError(error), 'bot');
 			});
 		}

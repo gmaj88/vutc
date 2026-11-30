@@ -19,7 +19,7 @@
 		<link rel="stylesheet" type="text/css" href="./static/mobile.css" />
 		<script>
 			(function () {
-				if (/mindex\.html/i.test(location.pathname)) return;
+				if (/m\.index\.html/i.test(location.pathname)) return;
 				if (/[?&]pc=1\b/.test(location.search)) {
 					try { sessionStorage.setItem('forcePC', '1'); } catch (e) {}
 				}
@@ -32,7 +32,7 @@
 					window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 		
 				if (isMobileUA || isTouchPad || isSmallTouch) {
-					location.replace('./mindex.html');
+					location.replace('./m.index.html');
 				}
 				
 				var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
